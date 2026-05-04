@@ -1,29 +1,43 @@
+import java.util.Random;
+
 public class TicTacToe {
 
+    static char player1Symbol;
+    static char player2Symbol;
+    static int currentPlayer; // 1 or 2
+
     public static void main(String[] args) {
-        // Create a 3x3 board
-        char[][] board = new char[3][3];
-
-        // Initialize board with '-'
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
-        }
-
-        // Display the board
-        printBoard(board);
+        performToss();
+        displayPlayerInfo();
     }
 
-    // Method to print the board
-    public static void printBoard(char[][] board) {
-        System.out.println("Tic-Tac-Toe Board:");
-        
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println(); // Move to next row
+    // Method to perform toss
+    public static void performToss() {
+        Random rand = new Random();
+        int toss = rand.nextInt(2); // 0 or 1
+
+        if (toss == 0) {
+            currentPlayer = 1;
+            player1Symbol = 'X';
+            player2Symbol = 'O';
+        } else {
+            currentPlayer = 2;
+            player2Symbol = 'X';
+            player1Symbol = 'O';
         }
+    }
+
+    // Display result
+    public static void displayPlayerInfo() {
+        System.out.println("Toss completed!");
+
+        if (currentPlayer == 1) {
+            System.out.println("Player 1 starts first.");
+        } else {
+            System.out.println("Player 2 starts first.");
+        }
+
+        System.out.println("Player 1 Symbol: " + player1Symbol);
+        System.out.println("Player 2 Symbol: " + player2Symbol);
     }
 }
