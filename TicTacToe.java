@@ -25,13 +25,13 @@ public class TicTacToe {
         // Perform toss
         performToss();
 
-        // Display player information
+        // Display player details
         displayPlayerInfo();
 
-        // Display board
+        // Display empty board
         displayBoard();
 
-        // Get slot from player
+        // Get player move
         int slot = getUserMove();
 
         // Convert slot into row and column
@@ -41,8 +41,11 @@ public class TicTacToe {
         // Validate move
         if (validateMove(row, column)) {
 
-            // Place symbol
-            placeMove(row, column);
+            // Get current symbol
+            char symbol = getCurrentPlayerSymbol();
+
+            // Place move
+            placeMove(row, column, symbol);
 
             System.out.println("Move Accepted!");
 
@@ -55,7 +58,7 @@ public class TicTacToe {
         displayBoard();
     }
 
-    // Method to perform toss
+    // Perform toss
     public static void performToss() {
 
         Random rand = new Random();
@@ -121,7 +124,7 @@ public class TicTacToe {
         System.out.println();
     }
 
-    // Method to get valid slot input
+    // Get valid user move
     public static int getUserMove() {
 
         int slot = 0;
@@ -156,13 +159,13 @@ public class TicTacToe {
         return slot;
     }
 
-    // Convert slot into row
+    // Convert slot into row index
     public static int getRow(int slot) {
 
         return (slot - 1) / 3;
     }
 
-    // Convert slot into column
+    // Convert slot into column index
     public static int getColumn(int slot) {
 
         return (slot - 1) % 3;
@@ -190,16 +193,22 @@ public class TicTacToe {
         return true;
     }
 
-    // Place move on board
-    public static void placeMove(int row, int column) {
+    // Get current player symbol
+    public static char getCurrentPlayerSymbol() {
 
         if (currentPlayer == 1) {
 
-            board[row][column] = player1Symbol;
+            return player1Symbol;
 
         } else {
 
-            board[row][column] = player2Symbol;
+            return player2Symbol;
         }
+    }
+
+    // UC6 - Place symbol on board
+    public static void placeMove(int row, int column, char symbol) {
+
+        board[row][column] = symbol;
     }
 }
